@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An interactive D3 narrative visualization about global gains in life expectancy from 1952 to 2007." />
+  <title>Longer Lives, Uneven Progress</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="eyebrow">A D3 narrative visualization</p>
+      <h1>Longer Lives, Uneven Progress</h1>
+      <p class="subtitle">Global life expectancy rose substantially from 1952 to 2007, but the size and pace of improvement differed sharply across regions.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="narrative-shell" aria-labelledby="scene-title">
+      <nav class="scene-nav" aria-label="Narrative scenes">
+        <button class="scene-tab active" data-scene="0" aria-current="step">
+          <span class="step-number">1</span>
+          <span>Global progress</span>
+        </button>
+        <button class="scene-tab" data-scene="1">
+          <span class="step-number">2</span>
+          <span>Uneven outcomes</span>
+        </button>
+        <button class="scene-tab" data-scene="2">
+          <span class="step-number">3</span>
+          <span>Explore the pattern</span>
+        </button>
+      </nav>
+
+      <div class="scene-heading">
+        <div>
+          <p id="scene-kicker" class="scene-kicker">Scene 1 of 3</p>
+          <h2 id="scene-title">Every continent gained years of life</h2>
+          <p id="scene-description">Population-weighted life expectancy increased across all five continents. The global average rose by about 20 years.</p>
+        </div>
+        <div id="scene-stat" class="scene-stat" aria-live="polite">
+          <strong>+20.0 years</strong>
+          <span>global change, 1952-2007</span>
+        </div>
+      </div>
+
+      <div id="controls" class="controls" aria-label="Visualization controls"></div>
+
+      <div class="chart-card">
+        <div id="chart" class="chart" role="img" aria-label="Interactive chart"></div>
+        <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="scene-actions">
+        <button id="previous" class="secondary-button" disabled>Previous</button>
+        <div class="progress-dots" aria-label="Scene progress">
+          <button class="dot active" data-scene="0" aria-label="Go to scene 1"></button>
+          <button class="dot" data-scene="1" aria-label="Go to scene 2"></button>
+          <button class="dot" data-scene="2" aria-label="Go to scene 3"></button>
+        </div>
+        <button id="next" class="primary-button">Next scene</button>
+      </div>
+    </section>
+
+    <section class="method-note">
+      <h2>How to read this story</h2>
+      <p>This visualization uses an interactive slideshow structure. Use the scene buttons or Previous/Next controls to advance through the narrative. In the final scene, use the year slider and continent filters to explore individual countries. Hover or focus on a bubble for details.</p>
+      <p class="source">Data: Gapminder five-year country data, distributed by Plotly. Continental and global averages are weighted by population. GDP per capita is shown on a logarithmic scale.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Created with D3.js for CS 416 Data Visualization.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
